@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Nihongo Ninja — Fun Japanese Mnemonics</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ===== BASE ===== */
+    *{box-sizing:border-box} 
+    :root{--brand:#ff7f50;--brand-dark:#ff4500;--ink:#333}
+    html,body{height:100%} 
+    body{
+      margin:0; font-family:'Poppins',system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+      color:var(--ink);
+      background: linear-gradient(135deg,#ffecd2 0%,#fcb69f 100%);
+      display:flex; flex-direction:column;
+    }
+
+    /* ===== HEADER ===== */
+    header{
+      padding:28px 20px; text-align:center;
+      background:rgba(255,255,255,.7); border-bottom:3px solid var(--brand);
+      backdrop-filter:saturate(140%) blur(6px); -webkit-backdrop-filter: blur(6px);
+      animation:fadeDown .7s ease both;
+    }
+    header h1{margin:0; font-size:2.2rem; color:var(--brand-dark)}
+    header p{margin:.5rem 0 0; color:#444}
+
+    /* ===== NAV ===== */
+    nav{display:flex; gap:12px; justify-content:center; flex-wrap:wrap; padding:16px 20px}
+    nav a{
+      text-decoration:none; color:#fff; background:var(--brand);
+      padding:10px 18px; border-radius:999px; font-weight:600;
+      box-shadow:0 6px 14px rgba(0,0,0,.15); transition:.2s transform,.2s background;
+    }
+    nav a:hover{background:var(--brand-dark); transform:translateY(-3px)}
+    
+    /* ===== MAIN ===== */
+    main{width:100%; max-width:1100px; margin:0 auto; padding:32px 20px; text-align:center; animation:fadeUp .7s ease .1s both}
+    .hero{
+      background:rgba(255,255,255,.78); border:2px solid #fff; border-radius:22px;
+      padding:28px; box-shadow:0 10px 24px rgba(0,0,0,.12);
+    }
+    .hero h2{margin:0 0 .5rem; color:#d63384}
+    .hero p{margin:.25rem 0; color:#444}
+
+    /* bullets */
+    .reasons{list-style:none; max-width:680px; margin:22px auto 6px; padding:0}
+    .reasons li{
+      background:#fff; margin:10px 0; padding:14px 16px; border-radius:16px; font-size:1rem;
+      box-shadow:0 4px 10px rgba(0,0,0,.08); display:flex; align-items:center; gap:10px; transition:.2s transform
+    }
+    .reasons li:hover{transform:translateX(6px)}
+
+    /* CTA buttons */
+    .cta{margin:28px 0 6px; display:flex; gap:12px; justify-content:center; flex-wrap:wrap}
+    .btn{
+      display:inline-block; padding:14px 22px; border-radius:30px; font-weight:700; text-decoration:none; color:#fff;
+      background:var(--brand); box-shadow:0 8px 18px rgba(0,0,0,.16); transition:.22s transform,.22s background;
+      position:relative; overflow:hidden;
+    }
+    .btn:hover{background:var(--brand-dark); transform:translateY(-4px) scale(1.03)}
+    .btn::after{
+      content:"✨";
+      position:absolute;
+      right:12px; top:50%; transform:translateY(-50%) scale(0);
+      transition:transform .25s ease;
+    }
+    .btn:hover::after{transform:translateY(-50%) scale(1)}
+
+    /* footer */
+    footer{margin-top:auto; text-align:center; padding:14px 10px; font-size:.95rem;
+      background:rgba(255,255,255,.7); border-top:2px solid var(--brand)}
+
+    /* micro-animations */
+    @keyframes fadeDown{from{opacity:0; transform:translateY(-12px)} to{opacity:1; transform:translateY(0)}}
+    @keyframes fadeUp{from{opacity:0; transform:translateY(12px)} to{opacity:1; transform:translateY(0)}}
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>🎌 Nihongo Ninja — Learn with Laughs 🥷</h1>
+    <p>Warning: Side effects include reading menus in Tokyo and flexing on subtitles 😆</p>
+  </header>
+
+  <nav>
+    <a href="hiragana.html">✨ Hiragana Heroes</a>
+    <a href="katakana.html">🚀 Katakana Avengers</a>
+    <a href="quiz/hiragana_quiz.html">🧠 Hiragana Quiz</a>
+    <a href="quiz/katakana_quiz.html">🧠 Katakana Quiz</a>
+    <a href="quiz/combined_quiz.html">🧠 Combined Quiz</a>
+  </nav>
+
+  <main>
+    <section class="hero">
+      <h2>Ready to level up your kana? 🗡️</h2>
+      <p>We use silly <strong>mnemonics</strong> so your brain says “LOL” and then never forgets.</p>
+      <p>Textbooks: 😴  |  You: 😎</p>
+
+      <ul class="reasons">
+        <li>🍣 Short, tasty lessons (no wasabi tears)</li>
+        <li>🐱 Cute mnemonics you’ll tell your friends about</li>
+        <li>⏱️ Learn faster than anime opening songs</li>
+      </ul>
+
+      <div class="cta">
+        <a class="btn" href="hiragana.html">Start Hiragana ➡️</a>
+        <a class="btn" href="katakana.html">Start Katakana ➡️</a>
+        <a class="btn" href="quiz/combined_quiz.html">Take the Quiz ➡️</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Made with ❤️, laughter 🤣, and lots of mnemonics 🧩 — by Deepika
+  </footer>
+</body>
+</html>

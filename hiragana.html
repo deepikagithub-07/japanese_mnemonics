@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Learn Hiragana</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg,#ffecd2,#fcb69f);
+    margin:0; padding:0; text-align:center;
+  }
+  header {
+    background: rgba(255,255,255,.8);
+    padding:10px 20px 5px 20px;
+    border-bottom:3px solid #ff7f50;
+  }
+  header h1 { 
+    margin:0; 
+    color:#ff4500; 
+    transform: translateY(-5px);
+  }
+  nav {
+    margin-top:10px;
+  }
+  nav a { 
+    margin:0 10px; text-decoration:none; 
+    padding:8px 15px; border-radius:25px;
+    background:#800080; color:#fff; font-weight:600; 
+    transition:0.2s; display:inline-block;
+  }
+  nav a:active { transform: scale(0.95); }
+  nav a:hover { transform: scale(1.1); background:#6a0dad; }
+
+  main { padding:30px; }
+  .grid {
+    display:grid;
+    grid-template-columns: repeat(auto-fit,minmax(140px,1fr));
+    gap:18px; margin-top:20px; padding:0 10px;
+  }
+
+  .card {
+    background:#fff; color:#000; font-size:50px; font-weight:700;
+    border-radius:16px; display:flex; justify-content:center; align-items:center;
+    height:200px; cursor:pointer; transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow:0 6px 15px rgba(0,0,0,0.15); user-select:none;
+    position: relative; flex-direction: column;
+  }
+  .pronunciation {
+    font-size:20px; font-weight:500; margin-top:4px; color:#555;
+  }
+  .card .mnemonic {
+    font-size:14px; color:#000;
+    background: rgba(255,255,255,0.9); padding:4px 8px; border-radius:8px;
+    margin-top:8px;
+    box-shadow:0 2px 5px rgba(0,0,0,0.1);
+    max-height:0; opacity:0; overflow:hidden;
+    transition: max-height 0.5s ease, opacity 0.5s ease, padding 0.5s ease;
+  }
+  .card.active .mnemonic {
+    max-height:100px; 
+    opacity:1; padding:4px 8px;
+  }
+  .card:active { transform: scale(0.95); box-shadow:0 4px 12px rgba(0,0,0,0.2); }
+  .card:hover { transform: scale(1.03); box-shadow:0 8px 18px rgba(0,0,0,0.2); }
+</style>
+</head>
+<body>
+<header>
+  <h1>Hiragana Mnemonics</h1>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="katakana.html">Katakana</a>
+    <a href="quiz.html">Quiz</a>
+  </nav>
+</header>
+
+<main>
+<h2>Learn Hiragana with Pronunciation & Mnemonics ✨</h2>
+<p>Click a card to reveal its mnemonic.</p>
+
+<div class="grid">
+  <!-- あ行 -->
+  <div class="card" onclick="toggleMnemonic(this)"><div class="japanese">あ</div><div class="pronunciation">a</div><div class="mnemonic">あ looks like an Apple 🍎</div></div>
+  <div class="card" onclick="toggleMnemonic(this)"><div class="japanese">い</div><div class="pronunciation">i</div><div class="mnemonic">い looks like two eels 🐍🐍</div></div>
+  <div class="card" onclick="toggleMnemonic(this)"><div class="japanese">う</div><div class="pronunciation">u</div><div class="mnemonic">う looks like a bird flying Up 🐦</div></div>
+  <div class="card" onclick="toggleMnemonic(this)"><div class="japanese">え</div><div class="pronunciation">e</div><div class="mnemonic">え looks like an Exercising man 🏋️</div></div>
+  <div class="card" onclick="toggleMnemonic(this)"><div class="japanese">お</div><div class="pronunciation">o</div><div class="mnemonic">お looks like an Orange 🍊</div></div>
+
+  <!-- か行 -->
+  <div class="card" onclick="toggleMnemonic(this)"><div class="japanese">か</div><div class="pronunciation">ka</div><div class="mnemonic">か looks like a Kite 🪁</div></div>
+  <div class="card" onclick="toggleMnemonic(this)"><div class="japanese">き</div><div class="pronunciation">ki</div><div class="mnemonic">き looks like a Key 🔑</div></div>
+  <div class="card" onclick="toggleMnemonic(this)"><div class="japanese">く</div><div class="pronunciation">ku</div><div class="mnemonic">く looks like a Cuckoo bird 🐦</div></div>
+  <div class="card" onclick="toggleMnemonic(this)"><div class="japanese">け</div><div class="pronunciation">ke</div><div class="mnemonic">け looks like a Kettle 🍵</div></div>
+  <div class="card" onclick="toggleMnemonic(this)"><div class="japanese">こ</div><div class="pronunciation">ko</div><div class="mnemonic">こ looks like two Coins ⚪⚪</div></div>
+
+  <!-- さ行 -->
+  <div class="card" onclick="toggleMnemonic(this)"><div class="japanese">さ</div><div class="pronunciation">sa</div><div class="mnemonic">さ looks like Scissors ✂️</div></div>
+  <div class="card" onclick="toggleMnemonic(this)"><div class="japanese">し</div><div class="pronunciation">shi</div><div class="mnemonic">し looks like a Fishing hook 🎣</div></div>
+  <div class="card" onclick="toggleMnemonic(this)"><div class="japanese">す</div><div class="pronunciation">su</div><div class="mnemonic">す looks like a Spiral 🍥</div></div>
+  <div class="card" onclick="toggleMnemonic(this)"><div class="japanese">せ</div><div class="pronunciation">se</div><div class="mnemonic">せ looks like a Setting sun 🌅</div></div>
+  <div class="card" onclick="toggleMnemonic(this)"><div class="japanese">そ</div><div class="pronunciation">so</div><div class="mnemonic">そ looks like a Soft spring 🌱</div></div>
+
+  <!-- た行 -->
+  <div class="card" onclick="toggleMnemonic(this)"><div class="japanese">た</div><div class="pronunciation">ta</div><div class="mnemonic">た looks like a Table 🪑</div></div>
+  <div class="card" onclick="toggleMnemonic(this)"><div class="japanese">ち</div><div class="pronunciation">chi</div><div class="mnemonic">ち looks like a Chicken 🐔</div></div>
+  <div class="card" onclick="toggleMnemonic(this)"><div class="japanese">つ</div><div class="pronunciation">tsu</div><div class="mnemonic">つ looks like a Tsunami wave 🌊</div></div>
+  <div class="card" onclick="toggleMnemonic(this)"><div class="japanese">て</div><div class="pronunciation">te</div><div class="mnemonic">て looks like a Tennis racket 🎾</div></div>
+  <div class="card" onclick="toggleMnemonic(this)"><div class="japanese">と</div><div class="pronunciation">to</div><div class="mnemonic">と looks like a Toe 🦶</div></div>
+
+  <!-- な行 -->
+  <div class="card" onclick="toggleMnemonic(this)"><div class="japanese">な</div><div class="pronunciation">na</div><div class="mnemonic">な looks like a Needle and thread 🧵</div></div>
+  <div class="card" onclick="toggleMnemonic(this)"><div class="japanese">に</div><div class="pronunciation">ni</div><div class="mnemonic">に looks like two Needles ➖➖</div></div>
+  <div class="card" onclick="toggleMnemonic(this)"><div class="japanese">ぬ</div><div class="pronunciation">nu</div><div class="mnemonic">ぬ looks like a Noodle swirl 🍜</div></div>
+  <div class="card" onclick="toggleMnemonic(this)"><div class="japanese">ね</div><div class="pronunciation">ne</div><div class="mnemonic">ね looks like a Net 🎣</div></div>
+  <div class="card" onclick="toggleMnemonic(this)"><div class="japanese">の</div><div class="pronunciation">no</div><div class="mnemonic">の looks like a Circle ⭕</div></div>
+
+  <!-- は行 -->
+  <div class="card" onclick="toggleMnemonic(this)"><div class="japanese">は</div><div class="pronunciation">ha</div><div class="mnemonic">は looks like a Hut 🏠</div></div>
+  <div class="card" onclick="toggleMnemonic(this)"><div class="japanese">ひ</div><div class="pronunciation">hi</div><div class="mnemonic">ひ looks like a Heel 👠</div></div>
+  <div class="card" onclick="toggleMnemonic(this)"><div class="japanese">ふ</div><div class="pronunciation">fu</div><div class="mnemonic">ふ looks like Mount Fuji 🗻</div></div>
+  <div class="card" onclick="toggleMnemonic(this)"><div class="japanese">へ</div><div class="pronunciation">he</div><div class="mnemonic">へ looks like a roof / Arrowhead ➶</div></div>
+  <div class="card" onclick="toggleMnemonic(this)"><div class="japanese">ほ</div><div class="pronunciation">ho</div><div class="mnemonic">ほ looks like a Pole with flag 🚩</div></div>
+
+  <!-- ま行 -->
+  <div class="card" onclick="toggleMnemonic(this)"><div class="japanese">ま</div><div class="pronunciation">ma</div><div class="mnemonic">ま looks like Mama’s face 🙂</div></div>
+  <div class="card" onclick="toggleMnemonic(this)"><div class="japanese">み</div><div class="pronunciation">mi</div><div class="mnemonic">み looks like Three lines = Mi 3️⃣</div></div>
+  <div class="card" onclick="toggleMnemonic(this)"><div class="japanese">む</div><div class="pronunciation">mu</div><div class="mnemonic">む looks like a Cow’s face 🐄 (Moo)</div></div>
+  <div class="card" onclick="toggleMnemonic(this)"><div class="japanese">め</div><div class="pronunciation">me</div><div class="mnemonic">め looks like an Eye 👁</div></div>
+  <div class="card" onclick="toggleMnemonic(this)"><div class="japanese">も</div><div class="pronunciation">mo</div><div class="mnemonic">も looks like a Fishhook 🪝</div></div>
+
+  <!-- や行 -->
+  <div class="card" onclick="toggleMnemonic(this)"><div class="japanese">や</div><div class="pronunciation">ya</div><div class="mnemonic">や looks like a Yak 🦬</div></div>
+  <div class="card" onclick="toggleMnemonic(this)"><div class="japanese">ゆ</div><div class="pronunciation">yu</div><div class="mnemonic">ゆ looks like a Yarn ball 🧶</div></div>
+  <div class="card" onclick="toggleMnemonic(this)"><div class="japanese">よ</div><div class="pronunciation">yo</div><div class="mnemonic">よ looks like Yoga pose 🧘</div></div>
+
+  <!-- ら行 -->
+  <div class="card" onclick="toggleMnemonic(this)"><div class="japanese">ら</div><div class="pronunciation">ra</div><div class="mnemonic">ら looks like a Rabbit 🐇</div></div>
+  <div class="card" onclick="toggleMnemonic(this)"><div class="japanese">り</div><div class="pronunciation">ri</div><div class="mnemonic">り looks like two Reeds 🌾🌾</div></div>
+  <div class="card" onclick="toggleMnemonic(this)"><div class="japanese">る</div><div class="pronunciation">ru</div><div class="mnemonic">る looks like a Loop 🔄</div></div>
+  <div class="card" onclick="toggleMnemonic(this)"><div class="japanese">れ</div><div class="pronunciation">re</div><div class="mnemonic">れ looks like a River flow 🌊</div></div>
+  <div class="card" onclick="toggleMnemonic(this)"><div class="japanese">ろ</div><div class="pronunciation">ro</div><div class="mnemonic">ろ looks like a Road curve 🛣</div></div>
+
+  <!-- わ行 -->
+  <div class="card" onclick="toggleMnemonic(this)"><div class="japanese">わ</div><div class="pronunciation">wa</div><div class="mnemonic">わ looks like a Water swirl 💧</div></div>
+  <div class="card" onclick="toggleMnemonic(this)"><div class="japanese">を</div><div class="pronunciation">wo</div><div class="mnemonic">を looks like a Woah spiral 🌀</div></div>
+  <div class="card" onclick="toggleMnemonic(this)"><div class="japanese">ん</div><div class="pronunciation">n</div><div class="mnemonic">ん looks like an N-shape ➰</div></div>
+</div>
+</main>
+
+<script>
+function toggleMnemonic(card) {
+  card.classList.toggle('active');
+}
+</script>
+</body>
+</html>

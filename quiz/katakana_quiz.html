@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Katakana Quiz — Nihongo Ninja</title>
+
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #d4fc79, #96e6a1);
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      color: #333;
+    }
+
+    header {
+      text-align: center;
+      padding: 20px;
+      background: rgba(255,255,255,0.8);
+      border-bottom: 3px solid seagreen;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 2rem;
+      color: #2e8b57;
+    }
+
+    nav {
+      text-align: center;
+      padding: 15px;
+      background: rgba(255,255,255,0.7);
+    }
+
+    nav a {
+      text-decoration: none;
+      margin: 0 10px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: seagreen;
+      color: white;
+      font-weight: 600;
+      transition: 0.2s;
+    }
+
+    nav a:hover {
+      background: #2e8b57;
+    }
+
+    main {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 30px;
+    }
+
+    .quiz-box {
+      background: white;
+      border-radius: 20px;
+      padding: 30px;
+      max-width: 600px;
+      width: 100%;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+      text-align: center;
+      animation: fadeUp 0.6s ease;
+    }
+
+    .question {
+      font-size: 1.4rem;
+      margin-bottom: 20px;
+      color: #006400;
+    }
+
+    .options {
+      display: grid;
+      gap: 12px;
+    }
+
+    .options button {
+      padding: 12px;
+      border-radius: 12px;
+      border: none;
+      background: seagreen;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .options button:hover {
+      background: #2e8b57;
+      transform: scale(1.05);
+    }
+
+    .result {
+      margin-top: 20px;
+      font-size: 1.2rem;
+      font-weight: bold;
+    }
+
+    footer {
+      text-align: center;
+      padding: 15px;
+      background: rgba(255,255,255,0.7);
+      border-top: 2px solid seagreen;
+    }
+
+    @keyframes fadeUp {
+      from {opacity: 0; transform: translateY(20px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🧠 Katakana Quiz</h1>
+    <p>Test your Katakana knowledge!</p>
+  </header>
+
+  <nav>
+    <a href="../index.html">🏠 Home</a>
+    <a href="../hiragana.html">✨ Hiragana</a>
+    <a href="../katakana.html">🚀 Katakana</a>
+  </nav>
+
+  <main>
+    <div class="quiz-box">
+      <div class="question" id="question">Loading question...</div>
+      <div class="options" id="options"></div>
+      <div class="result" id="result"></div>
+    </div>
+  </main>
+
+  <footer>
+    Made with ❤️ by Deepika
+  </footer>
+
+  <script>
+    // Katakana letters with Romaji
+    const katakana = [
+      ["ア","a"], ["イ","i"], ["ウ","u"], ["エ","e"], ["オ","o"],
+      ["カ","ka"], ["キ","ki"], ["ク","ku"], ["ケ","ke"], ["コ","ko"],
+      ["サ","sa"], ["シ","shi"], ["ス","su"], ["セ","se"], ["ソ","so"],
+      ["タ","ta"], ["チ","chi"], ["ツ","tsu"], ["テ","te"], ["ト","to"],
+      ["ナ","na"], ["ニ","ni"], ["ヌ","nu"], ["ネ","ne"], ["ノ","no"],
+      ["ハ","ha"], ["ヒ","hi"], ["フ","fu"], ["ヘ","he"], ["ホ","ho"],
+      ["マ","ma"], ["ミ","mi"], ["ム","mu"], ["メ","me"], ["モ","mo"],
+      ["ヤ","ya"], ["ユ","yu"], ["ヨ","yo"],
+      ["ラ","ra"], ["リ","ri"], ["ル","ru"], ["レ","re"], ["ロ","ro"],
+      ["ワ","wa"], ["ヲ","wo"], ["ン","n"]
+    ];
+
+    let current = 0;
+    let score = 0;
+    let questions = [];
+
+    const questionEl = document.getElementById("question");
+    const optionsEl = document.getElementById("options");
+    const resultEl = document.getElementById("result");
+
+    // Shuffle array helper
+    function shuffle(arr) {
+      return arr.sort(() => Math.random() - 0.5);
+    }
+
+    // Generate quiz questions (all katakana)
+    function generateQuiz() {
+      questions = katakana.map(([kana, romaji]) => {
+        let wrong = shuffle(katakana.filter(k => k[1] !== romaji)).slice(0,3).map(k => k[1]);
+        let opts = shuffle([romaji, ...wrong]);
+        return {
+          question: `What is the sound of "${kana}" ?`,
+          options: opts,
+          answer: romaji
+        };
+      });
+      questions = shuffle(questions);
+    }
+
+    function loadQuestion() {
+      if (current < questions.length) {
+        const q = questions[current];
+        questionEl.textContent = q.question;
+        optionsEl.innerHTML = "";
+        q.options.forEach(opt => {
+          const btn = document.createElement("button");
+          btn.textContent = opt;
+          btn.onclick = () => checkAnswer(opt, q.answer);
+          optionsEl.appendChild(btn);
+        });
+      } else {
+        showResult();
+      }
+    }
+
+    function checkAnswer(selected, correct) {
+      if (selected === correct) {
+        score++;
+        resultEl.textContent = "✅ Correct!";
+        resultEl.style.color = "green";
+      } else {
+        resultEl.textContent = "❌ Wrong! Correct answer: " + correct;
+        resultEl.style.color = "red";
+      }
+      current++;
+      setTimeout(() => {
+        resultEl.textContent = "";
+        loadQuestion();
+      }, 1200);
+    }
+
+    function showResult() {
+      questionEl.textContent = "Quiz Completed! 🎉";
+      optionsEl.innerHTML = "";
+      resultEl.textContent = `Your Score: ${score}/${questions.length}`;
+      resultEl.style.color = "#333";
+    }
+
+    generateQuiz();
+    loadQuestion();
+  </script>
+</body>
+</html>

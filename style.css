@@ -1,0 +1,123 @@
+/* General body */
+body {
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg,#ffecd2,#fcb69f);
+  margin: 0;
+  padding: 0;
+  text-align: center;
+}
+
+/* Header */
+header {
+  background: rgba(255,255,255,.8);
+  padding: 10px 20px 5px 20px;
+  border-bottom: 3px solid #ff7f50;
+}
+
+header h1 {
+  margin: 0;
+  color: #ff4500;
+  transform: translateY(-5px);
+}
+
+/* Navigation links */
+nav {
+  margin-top: 10px;
+}
+
+nav a {
+  margin: 0 10px;
+  text-decoration: none;
+  padding: 8px 15px;
+  border-radius: 25px;
+  background: #800080; /* purple */
+  color: #fff;
+  font-weight: 600;
+  transition: 0.2s;
+  display: inline-block;
+}
+
+nav a:hover {
+  transform: scale(1.1);
+  background: #6a0dad;
+}
+
+nav a:active {
+  transform: scale(0.95);
+}
+
+/* Main content */
+main {
+  padding: 30px;
+}
+
+/* Card grid */
+.grid, .quiz-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(140px,1fr));
+  gap: 18px;
+  margin-top: 20px;
+  padding: 0 10px;
+}
+
+/* Cards */
+.card, .option-card {
+  background: #ffffff;
+  color: #000000;
+  font-size: 50px;
+  font-weight: 700;
+  border-radius: 16px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 180px;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+  user-select: none;
+  position: relative;
+  flex-direction: column;
+}
+
+/* Pronunciation */
+.option-card .pronunciation {
+  font-size: 18px;
+  font-weight: 500;
+  margin-top: 4px;
+  color: #555;
+}
+
+/* Mnemonic hidden by default */
+.card .mnemonic,
+.option-card .mnemonic {
+  font-size: 14px;
+  color: #000;
+  background: rgba(255,255,255,0.9);
+  padding: 0 8px;
+  border-radius: 8px;
+  margin-top: 8px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition: max-height 0.5s ease, opacity 0.5s ease, padding 0.5s ease;
+}
+
+/* Show mnemonic when active */
+.card.active .mnemonic,
+.option-card.active .mnemonic {
+  max-height: 100px;
+  opacity: 1;
+  padding: 4px 8px;
+}
+
+/* Hover & click pop effect */
+.card:hover, .option-card:hover {
+  transform: scale(1.03);
+  box-shadow: 0 8px 18px rgba(0,0,0,0.2);
+}
+
+.card:active, .option-card:active {
+  transform: scale(0.95);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
